@@ -1,0 +1,10 @@
+services:
+  backend:
+    build: ./phase1
+    ports:
+      - 3000:3000
+  
+  frontend:
+    build: ./phase2
+    ports:
+      - 5173:5173
