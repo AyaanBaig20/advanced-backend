@@ -4,6 +4,8 @@ import mongoose from "mongoose"
 import userModel from "./model/user.model.js"
 import Redis from "ioredis"
 import { ratelimit } from "./middleware/ratelimit.js"
+import { sendEmail } from "./lib/sendEmail.js"
+import emailQueue from "./queue.js"
 dotenv.config()
 
 let app = express()
@@ -33,14 +35,12 @@ connectDB()
 // create user 
 app.post("/api/create",async(req,res)=>{
     let {name,email,password}= req.body
-   if (!name || !email || !password) {
-     return res.status(400).json({message:"allfield are required"})
-   }
     const user = await userModel.create({
         name,
         email,
         password
     })
+    await emailQueue.add("send-email",{email})
     await redis.del("user:all")
     return res.status(200).json({message:"usercreated",user})
 })
