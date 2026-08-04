@@ -1,0 +1,20 @@
+{
+  "name": "server1",
+  "version": "1.0.0",
+  "main": "index.js",
+  "dependencies": {
+    "body-parser": "^2.3.0",
+    "content-disposition": "^1.1.0",
+    "express": "^5.2.1",
+    "math-intrinsics": "^1.1.0",
+    "nodemon": "^3.1.14"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": ""
+}
