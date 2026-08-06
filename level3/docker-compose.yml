@@ -8,5 +8,19 @@ services:
   
   server1:
     build: ./server1
+    environment:
+      - PORT=3001
     ports:
-      - 3000:3000
+      - 3001:3000
+  server2:
+    build: ./server1
+    environment:
+      - PORT=3002
+    ports:
+      - 3002:3000
+  server3:
+    build: ./server1
+    environment:
+      - PORT=3003
+    ports:
+      - 3003:3000
